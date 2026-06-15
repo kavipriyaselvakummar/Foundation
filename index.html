@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Foundation – Education for Every Child</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --amber-50: #FAEEDA;
+    --amber-300: #FAC775;
+    --amber-400: #EF9F27;
+    --amber-600: #854F0B;
+    --coral-50: #FAECE7;
+    --coral-400: #D85A30;
+    --coral-600: #993C1D;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-600: #534AB7;
+    --gray-50: #F7F6F2;
+    --gray-100: #D3D1C7;
+    --gray-800: #2C2C2A;
+    --gray-900: #1a1a18;
+    --white: #ffffff;
+    --font-serif: 'DM Serif Display', serif;
+    --font-sans: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--teal-600);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .dot {
+    width: 10px; height: 10px;
+    background: var(--amber-400);
+    border-radius: 50%;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-800);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-400); }
+  .nav-cta {
+    background: var(--teal-600);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--teal-800) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--gray-900);
+    padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(29,158,117,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(239,159,39,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 60% 80%, rgba(127,119,221,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(29,158,117,0.15);
+    border: 1px solid rgba(29,158,117,0.3);
+    color: var(--teal-100);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal-400);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    color: var(--amber-300);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal-400);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--teal-600); transform: translateY(-1px); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.2s;
+    display: inline-flex; align-items: center;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+  .hero-stats {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1.25rem;
+  }
+  .stat-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .stat-icon.teal { background: rgba(29,158,117,0.2); }
+  .stat-icon.amber { background: rgba(239,159,39,0.2); }
+  .stat-icon.purple { background: rgba(127,119,221,0.2); }
+  .stat-number {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: white;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-600);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--gray-900);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: #555;
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ABOUT */
+  .about { background: var(--gray-50); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+  .about-accent-badge {
+    background: var(--teal-50);
+    border: 1px solid var(--teal-100);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .badge-icon {
+    width: 36px; height: 36px;
+    background: var(--teal-400);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .badge-text strong { display: block; font-size: 0.85rem; color: var(--teal-800); font-weight: 600; }
+  .badge-text span { font-size: 0.78rem; color: #666; }
+  .mission-text {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--gray-900);
+    line-height: 1.6;
+    font-style: italic;
+    border-left: 3px solid var(--amber-400);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .values-list { list-style: none; }
+  .values-list li {
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    color: #444;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .values-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal-400);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PROGRAMS */
+  .programs { background: white; }
+  .programs-header { margin-bottom: 3rem; }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .program-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .program-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .program-card.teal::before { background: var(--teal-400); }
+  .program-card.amber::before { background: var(--amber-400); }
+  .program-card.coral::before { background: var(--coral-400); }
+  .program-card.purple::before { background: var(--purple-400); }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .program-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .program-icon-wrap.teal { background: var(--teal-50); }
+  .program-icon-wrap.amber { background: var(--amber-50); }
+  .program-icon-wrap.coral { background: var(--coral-50); }
+  .program-icon-wrap.purple { background: var(--purple-50); }
+  .program-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+  }
+  .program-desc { font-size: 0.88rem; color: #666; line-height: 1.7; }
+  .program-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .program-tag.teal { background: var(--teal-50); color: var(--teal-600); }
+  .program-tag.amber { background: var(--amber-50); color: var(--amber-600); }
+  .program-tag.coral { background: var(--coral-50); color: var(--coral-600); }
+  .program-tag.purple { background: var(--purple-50); color: var(--purple-600); }
+
+  /* IMPACT */
+  .impact { background: var(--teal-600); }
+  .impact .section-tag { color: var(--teal-100); }
+  .impact .section-title { color: white; }
+  .impact .section-sub { color: rgba(255,255,255,0.7); }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+  .impact-number {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--amber-300);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .impact-desc { font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray-50); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testimonial-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid var(--gray-100);
+    position: relative;
+  }
+  .quote-mark {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--teal-100);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+  .avatar-teal { background: var(--teal-400); }
+  .avatar-amber { background: var(--amber-400); }
+  .avatar-purple { background: var(--purple-400); }
+  .author-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); }
+  .author-role { font-size: 0.78rem; color: #888; }
+
+  /* GET INVOLVED */
+  .involve { background: white; }
+  .involve-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .involve-card {
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    text-align: center;
+    border: 1px solid var(--gray-100);
+  }
+  .involve-card.featured {
+    background: var(--gray-900);
+    border-color: transparent;
+  }
+  .involve-card.featured .involve-title,
+  .involve-card.featured .involve-desc { color: white !important; }
+  .involve-num {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--gray-100);
+    margin-bottom: 1rem;
+  }
+  .involve-card.featured .involve-num { color: rgba(255,255,255,0.15); }
+  .involve-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+  }
+  .involve-desc { font-size: 0.87rem; color: #666; line-height: 1.7; margin-bottom: 1.5rem; }
+  .btn-involve {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-involve.teal { background: var(--teal-50); color: var(--teal-600); }
+  .btn-involve.teal:hover { background: var(--teal-100); }
+  .btn-involve.white { background: white; color: var(--gray-900); }
+  .btn-involve.white:hover { background: var(--gray-50); }
+  .btn-involve.amber { background: var(--amber-50); color: var(--amber-600); }
+  .btn-involve.amber:hover { background: #FAC775; }
+
+  /* CONTACT */
+  .contact { background: var(--gray-50); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-form {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 1px solid var(--gray-100);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--teal-400); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--teal-600);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--teal-800); }
+  .contact-info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .info-icon {
+    width: 44px; height: 44px;
+    background: var(--teal-50);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .info-label { font-size: 0.78rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-value { font-size: 0.95rem; color: var(--gray-800); margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.6);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 0.75rem;
+  }
+  .footer-tagline { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+  .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+  .footer-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(29,158,117,0.15);
+    border: 1px solid rgba(29,158,117,0.25);
+    color: var(--teal-100);
+    font-size: 0.75rem;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+  .footer-badge::before { content: '✦'; color: var(--teal-400); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .involve-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .programs-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="dot"></span>
+    BrightPath Foundation
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#get-involved">Get Involved</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Donate Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Est. 2014 · Registered NGO · India</div>
+      <h1>
+        Every child deserves a<br>
+        <em>brighter future</em>
+      </h1>
+      <p class="hero-sub">
+        BrightPath Foundation bridges the education gap for underserved children across rural India — through learning centres, digital literacy, and mentorship programs that truly change lives.
+      </p>
+      <div class="hero-actions">
+        <a href="#programs" class="btn-primary">Explore Our Work →</a>
+        <a href="#get-involved" class="btn-secondary">Volunteer With Us</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon teal">📚</div>
+        <div>
+          <div class="stat-number">12,400+</div>
+          <div class="stat-label">Children reached since 2014</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">🏫</div>
+        <div>
+          <div class="stat-number">87</div>
+          <div class="stat-label">Learning centres across 6 states</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">🎓</div>
+        <div>
+          <div class="stat-number">94%</div>
+          <div class="stat-label">Graduation rate among enrolled students</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner about-grid">
+    <div class="about-visual">
+      <div class="about-main-card">
+        <div class="about-accent-badge">
+          <div class="badge-icon">🌱</div>
+          <div class="badge-text">
+            <strong>Founded in Coimbatore, Tamil Nadu</strong>
+            <span>Now operating across Maharashtra, Rajasthan, Odisha, and more</span>
+          </div>
+        </div>
+        <p class="mission-text">
+          "We believe that a child's zip code should never determine their destiny. Quality education is not a privilege — it's a right."
+        </p>
+        <ul class="values-list">
+          <li>Child-centred, trauma-informed learning approaches</li>
+          <li>Community ownership of every programme we run</li>
+          <li>100% transparent fund utilization, publicly reported</li>
+          <li>Bilingual education in mother tongue + English/Hindi</li>
+          <li>Zero tolerance for discrimination of any kind</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">Who we are</span>
+      <h2 class="section-title">A foundation built on the belief that education changes everything</h2>
+      <p class="section-sub">
+        BrightPath was started by three teachers who saw first-hand how children in rural areas were falling through the cracks. What began as a single tutoring centre has grown into a movement touching over 12,000 lives.
+      </p>
+      <p style="font-size: 0.92rem; color: #666; margin-top: 1.5rem; line-height: 1.8;">
+        We work alongside families, local governments, and communities — not just for them. Every programme is co-designed with the people it serves, ensuring it actually fits the lives children live.
+      </p>
+      <p style="font-size: 0.92rem; color: #666; margin-top: 1rem; line-height: 1.8;">
+        Our team of 320 staff and 1,400 volunteers spans educators, social workers, technologists, and counsellors — united by a single purpose.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="section-inner">
+    <div class="programs-header">
+      <span class="section-tag">What we do</span>
+      <h2 class="section-title">Programs that meet children where they are</h2>
+      <p class="section-sub">Each programme is designed around the specific barriers children face — whether that's distance, cost, language, disability, or lack of safe spaces.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card teal">
+        <div class="program-icon-wrap teal">📖</div>
+        <h3 class="program-title">BrightStart Learning Centres</h3>
+        <p class="program-desc">After-school learning spaces in 87 villages offering foundational literacy, numeracy, and critical thinking for children aged 6–14.</p>
+        <span class="program-tag teal">Ages 6–14</span>
+      </div>
+      <div class="program-card amber">
+        <div class="program-icon-wrap amber">💻</div>
+        <h3 class="program-title">Digital Disha</h3>
+        <p class="program-desc">Tablet-based digital literacy for teenagers in areas with no computer access — covering internet safety, coding basics, and career exploration.</p>
+        <span class="program-tag amber">Ages 13–18</span>
+      </div>
+      <div class="program-card coral">
+        <div class="program-icon-wrap coral">👩‍🎓</div>
+        <h3 class="program-title">Girl Forward</h3>
+        <p class="program-desc">Dedicated support to keep girls in school — including mentorship, sanitation infrastructure, safe spaces, and scholarship linkages.</p>
+        <span class="program-tag coral">Girls 10–18</span>
+      </div>
+      <div class="program-card purple">
+        <div class="program-icon-wrap purple">🤝</div>
+        <h3 class="program-title">Teacher Pathshala</h3>
+        <p class="program-desc">Training and ongoing support for government school teachers — equipping them with inclusive pedagogy and mental health awareness tools.</p>
+        <span class="program-tag purple">Educators</span>
+      </div>
+      <div class="program-card teal">
+        <div class="program-icon-wrap teal">🏡</div>
+        <h3 class="program-title">Family First</h3>
+        <p class="program-desc">Parent engagement and adult literacy workshops, so the entire household can support a child's learning journey together.</p>
+        <span class="program-tag teal">Families</span>
+      </div>
+      <div class="program-card amber">
+        <div class="program-icon-wrap amber">🌐</div>
+        <h3 class="program-title">Bridge to College</h3>
+        <p class="program-desc">Career counselling, competitive exam coaching, and scholarship navigation for first-generation college aspirants from tribal communities.</p>
+        <span class="program-tag amber">Ages 16–22</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <span class="section-tag">Our impact</span>
+    <h2 class="section-title">Numbers that represent real lives changed</h2>
+    <p class="section-sub">Every figure below is independently verified by our annual impact audit, published openly on our website.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-number">12,400+</div>
+        <div class="impact-desc">Children enrolled across all active programmes</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">87</div>
+        <div class="impact-desc">Learning centres operating in 6 Indian states</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">94%</div>
+        <div class="impact-desc">School retention rate among enrolled students</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">₹3.2Cr</div>
+        <div class="impact-desc">Scholarships facilitated for higher education</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">1,400+</div>
+        <div class="impact-desc">Active volunteers across all programme sites</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">320</div>
+        <div class="impact-desc">Full-time staff, 68% from communities served</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">2,100</div>
+        <div class="impact-desc">Teachers trained in inclusive pedagogy</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">10yr</div>
+        <div class="impact-desc">Decade of continuous programme delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="stories">
+  <div class="section-inner">
+    <span class="section-tag">Stories</span>
+    <h2 class="section-title">Heard directly from those we serve</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Before BrightPath, I had never touched a computer. Today I am studying computer science at a college in Pune. I still can't believe how much has changed in four years.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar avatar-teal">PK</div>
+          <div>
+            <div class="author-name">Priya Kamble</div>
+            <div class="author-role">Digital Disha graduate, Nashik</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">As a teacher, I was struggling with 60 kids in one classroom. The training I received through Teacher Pathshala gave me real tools — not just theory. My classroom is different now.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar avatar-amber">RM</div>
+          <div>
+            <div class="author-name">Ramesh Meena</div>
+            <div class="author-role">Primary school teacher, Ajmer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">My daughter was going to drop out at 13. The Girl Forward mentors spoke to our family, supported us, and now she just completed Class 12 with distinction. We are so proud.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar avatar-purple">SK</div>
+          <div>
+            <div class="author-name">Sunita Kumari</div>
+            <div class="author-role">Parent, Koraput, Odisha</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="involve" id="get-involved">
+  <div class="section-inner">
+    <span class="section-tag">Join us</span>
+    <h2 class="section-title">Three ways to make a difference today</h2>
+    <p class="section-sub">Whether you have time, skills, or resources to give — there's a meaningful place for you in the BrightPath community.</p>
+    <div class="involve-grid">
+      <div class="involve-card">
+        <div class="involve-num">01</div>
+        <h3 class="involve-title">Donate</h3>
+        <p class="involve-desc">₹500 provides one child's learning materials for a full academic year. Every rupee is tracked and reported. Tax-deductible under 80G.</p>
+        <a href="#contact" class="btn-involve amber">Give Now →</a>
+      </div>
+      <div class="involve-card featured">
+        <div class="involve-num">02</div>
+        <h3 class="involve-title">Volunteer</h3>
+        <p class="involve-desc">Bring your skills to a learning centre — as a tutor, tech trainer, career counsellor, or weekend storyteller. Weekend and remote options available.</p>
+        <a href="#contact" class="btn-involve white">Apply to Volunteer →</a>
+      </div>
+      <div class="involve-card">
+        <div class="involve-num">03</div>
+        <h3 class="involve-title">Partner With Us</h3>
+        <p class="involve-desc">CSR partnerships, in-kind donations, and corporate volunteering. We'll co-design something meaningful that aligns with your organisation's values.</p>
+        <a href="#contact" class="btn-involve teal">Explore Partnership →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner contact-grid">
+    <div>
+      <span class="section-tag">Get in touch</span>
+      <h2 class="section-title">We'd love to hear from you</h2>
+      <p class="section-sub" style="margin-bottom: 2.5rem;">Whether you have a question, want to volunteer, or are exploring a partnership — our team responds within 2 working days.</p>
+      <div class="contact-info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Headquarters</div>
+          <div class="info-value">14 Anna Salai, Coimbatore – 641001, Tamil Nadu, India</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value">hello@brightpathfoundation.org</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-value">+91 98420 33156 (Mon–Sat, 9am–6pm IST)</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="info-icon">🏛️</div>
+        <div>
+          <div class="info-label">Registration</div>
+          <div class="info-value">Registered under Societies Act 1860 · 80G & FCRA Certified</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--gray-900);">Send us a message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" placeholder="Anjali">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="anjali@example.com">
+      </div>
+      <div class="form-group">
+        <label for="reason">I am interested in</label>
+        <select id="reason">
+          <option value="">Select a reason...</option>
+          <option>Donating</option>
+          <option>Volunteering</option>
+          <option>CSR / Corporate partnership</option>
+          <option>Media & press enquiry</option>
+          <option>General question</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your message</label>
+        <textarea id="message" placeholder="Tell us a bit about yourself and how you'd like to help…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="alert('Thank you! We will get back to you within 2 working days.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">BrightPath Foundation</div>
+      <p class="footer-tagline">Education for every child, everywhere. Building brighter futures one community at a time since 2014.</p>
+      <div style="margin-top: 1.5rem;">
+        <span class="footer-badge">80G & FCRA Certified NGO</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#programs">BrightStart Centres</a></li>
+        <li><a href="#programs">Digital Disha</a></li>
+        <li><a href="#programs">Girl Forward</a></li>
+        <li><a href="#programs">Teacher Pathshala</a></li>
+        <li><a href="#programs">Bridge to College</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Organisation</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#">Annual Report</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Get Involved</div>
+      <ul class="footer-links">
+        <li><a href="#get-involved">Donate</a></li>
+        <li><a href="#get-involved">Volunteer</a></li>
+        <li><a href="#get-involved">CSR Partnership</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BrightPath Foundation. All rights reserved.</span>
+    <span style="color: rgba(255,255,255,0.35);">Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+</body>
+</html>
